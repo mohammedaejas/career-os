@@ -25,5 +25,6 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('tasks/', include('tasks.urls')),
     path('skills/', include('skills.urls')),
+    path('goals/', include('goals.urls')),
     path('auth/', include('authentication.urls')),
 ]

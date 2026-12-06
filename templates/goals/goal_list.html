@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Goals | Career OS</title>
+</head>
+<body>
+    <h1>My Career Goals</h1>
+
+    <a href="{% url 'add_goal' %}">Add New Goal</a>
+
+    {% if goals %}
+        <ul>
+            {% for goal in goals %}
+                <li>
+                    <strong>{{ goal.title }}</strong>
+                    <p>{{ goal.description }}</p>
+                    <p>Target Date: {{ goal.target_date }}</p>
+                    <p>Status: {{ goal.status }}</p>
+
+                    <a href="{% url 'edit_goal' goal.id %}">Edit</a>
+
+                    <form method="POST"
+                          action="{% url 'delete_goal' goal.id %}"
+                          style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Delete</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You haven't added any career goals yet.</p>
+    {% endif %}
+
+    <a href="/">Back to Dashboard</a>
+</body>
+</html>

@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'authentication',
     'job_discovery',
     'skills',
+    'goals',
 ]
 
 MIDDLEWARE = [
